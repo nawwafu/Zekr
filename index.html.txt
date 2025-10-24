@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="اذكر الله الآن. أذكار الصباح والمساء والهم والنوم في صفحة واحدة خفيفة.">
+  <title>ذكر | أذكار وراحة قلب</title>
+
+  <style>
+    :root {
+      --bg:#0f0f10;
+      --card:#1a1a1d;
+      --text:#ffffff;
+      --sub:#9ca3af;
+      --accent:#facc15; /* ذهبي ناعم */
+      --radius:16px;
+      --font:"Tahoma","DIN Next","Dubai","Cairo",system-ui,-apple-system,sans-serif;
+    }
+
+    *{box-sizing:border-box;-webkit-font-smoothing:antialiased;margin:0;padding:0}
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.7;
+      padding: 24px clamp(16px,2vw,24px) 80px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+    }
+
+    h1.site-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 8px;
+      line-height:1.4;
+    }
+
+    .ayah {
+      margin-top: 12px;
+      font-size: .95rem;
+      color: var(--sub);
+      font-weight:400;
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 24px;
+      margin-bottom: 32px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      border:1px solid rgba(250,204,21,.15);
+      cursor:pointer;
+      transition:.15s all;
+    }
+    .section-card:active,
+    .section-card:hover {
+      background:#252529;
+    }
+
+    .section-title {
+      font-size:1rem;
+      font-weight:600;
+      color:var(--text);
+      margin-bottom:4px;
+      line-height:1.4;
+    }
+    .section-desc {
+      color:var(--sub);
+      font-size:.8rem;
+      line-height:1.5;
+    }
+
+    /* content blocks */
+    .block {
+      background: var(--card);
+      border-radius: var(--radius);
+      border:1px solid rgba(250,204,21,.15);
+      padding:20px 16px;
+      margin-bottom:16px;
+    }
+
+    .block-header {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      margin-bottom:12px;
+      flex-wrap:wrap;
+      row-gap:8px;
+    }
+
+    .block-title {
+      font-size:1rem;
+      font-weight:600;
+      color:var(--accent);
+      line-height:1.4;
+    }
+    .block-note {
+      font-size:.75rem;
+      color:var(--sub);
+      line-height:1.4;
+      max-width:320px;
+      text-align: start;
+    }
+
+    .zekr {
+      font-size:1.05rem;
+      font-weight:500;
+      color:var(--text);
+      margin-bottom:10px;
+      line-height:1.8;
+    }
+
+    .repeat {
+      font-size:.8rem;
+      color:var(--sub);
+      margin-bottom:16px;
+    }
+
+    /* tasbih */
+    .tasbih-box{
+      text-align:center;
+    }
+    .tasbih-count{
+      font-size:2.5rem;
+      font-weight:600;
+      color:var(--accent);
+      margin-bottom:16px;
+    }
+    .tasbih-btns{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    button.tasbih-btn{
+      appearance:none;
+      border:0;
+      border-radius:var(--radius);
+      background:var(--accent);
+      color:#000;
+      font-size:1rem;
+      font-weight:600;
+      padding:14px 16px;
+      min-width:120px;
+      line-height:1.3;
+      cursor:pointer;
+    }
+    button.tasbih-btn.reset{
+      background:#2a2a2f;
+      color:var(--sub);
+      border:1px solid #3a3a40;
+      min-width:90px;
+      font-weight:500;
+    }
+
+    /* share box */
+    .share-box{
+      text-align:center;
+      font-size:.9rem;
+      line-height:1.6;
+      color:var(--sub);
+    }
+    .share-box button{
+      margin-top:12px;
+      appearance:none;
+      border:0;
+      border-radius:var(--radius);
+      background:#2a2a2f;
+      color:var(--accent);
+      border:1px solid rgba(250,204,21,.3);
+      font-size:.9rem;
+      font-weight:500;
+      padding:12px 16px;
+      line-height:1.3;
+      cursor:pointer;
+      width:100%;
+      max-width:320px;
+    }
+
+    footer{
+      text-align:center;
+      font-size:.7rem;
+      color:#4b5563;
+      margin:40px auto 20px;
+      line-height:1.6;
+      max-width:400px;
+    }
+    footer .sada{
+      color:var(--accent);
+      font-weight:500;
+    }
+
+    /* small screens tweaks */
+    @media(max-width:400px){
+      .sections-grid{
+        grid-template-columns:1fr;
+      }
+      .block-header{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .block-note{
+        max-width:100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">ذِكر</div>
+    <h1 class="site-title">أذكار تطمّن قلبك</h1>
+    <div class="ayah">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div>
+
+    <div class="sections-grid">
+      <div class="section-card" onclick="scrollToBlock('sabah')">
+        <div class="section-title">أذكار الصباح</div>
+        <div class="section-desc">قلها بعد الفجر وحتى ارتفاع الشمس</div>
+      </div>
+      <div class="section-card" onclick="scrollToBlock('masaa')">
+        <div class="section-title">أذكار المساء</div>
+        <div class="section-desc">من بعد العصر للمغرب وليلًا</div>
+      </div>
+      <div class="section-card" onclick="scrollToBlock('stress')">
+        <div class="section-title">وقت الهم</div>
+        <div class="section-desc">دعاء يبرد صدرك</div>
+      </div>
+      <div class="section-card" onclick="scrollToBlock('sleep')">
+        <div class="section-title">قبل النوم</div>
+        <div class="section-desc">حفظ وطمأنينة</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- أذكار الصباح -->
+  <section class="block" id="sabah">
+    <div class="block-header">
+      <div class="block-title">أذكار الصباح</div>
+      <div class="block-note">بعد الفجر / بعد ما تصحى 🌅</div>
+    </div>
+
+    <div class="zekr">
+      "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك،
+      وأنا على عهدك ووعدك ما استطعت،
+      أعوذ بك من شر ما صنعت،
+      أبوء لك بنعمتك علي،
+      وأبوء بذنبي،
+      فاغفر لي فإنه لا يغفر الذنوب إلا أنت."
+    </div>
+    <div class="repeat">مرة واحدة</div>
+
+    <div class="zekr">
+      "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم."
+    </div>
+    <div class="repeat">٧ مرات</div>
+
+    <div class="zekr">
+      "أعوذ بكلمات الله التامات من شر ما خلق."
+    </div>
+    <div class="repeat">٣ مرات</div>
+  </section>
+
+  <!-- أذكار المساء -->
+  <section class="block" id="masaa">
+    <div class="block-header">
+      <div class="block-title">أذكار المساء</div>
+      <div class="block-note">بعد المغرب / مع بداية الليل 🌙</div>
+    </div>
+
+    <div class="zekr">
+      "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم."
+    </div>
+    <div class="repeat">٣ مرات</div>
+
+    <div class="zekr">
+      "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا."
+    </div>
+    <div class="repeat">٣ مرات</div>
+
+    <div class="zekr">
+      "اللهم إني أمسيت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله
+      لا إله إلا أنت وحدك لا شريك لك وأن محمدًا عبدك ورسولك."
+    </div>
+    <div class="repeat">٤ مرات</div>
+  </section>
+
+  <!-- دعاء الهم / القلق -->
+  <section class="block" id="stress">
+    <div class="block-header">
+      <div class="block-title">دعاء وقت الهم</div>
+      <div class="block-note">إذا ضاق صدرك أو حسّيت بذنب ثقيل 🤍</div>
+    </div>
+
+    <div class="zekr">
+      "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله
+      ولا تكلني إلى نفسي طرفة عين."
+    </div>
+    <div class="repeat">قلها من قلبك</div>
+
+    <div class="zekr">
+      "اللهم رحمتك أرجو فلا تكلني إلى نفسي طرفة عين،
+      وأصلح لي شأني كله،
+      لا إله إلا أنت."
+    </div>
+    <div class="repeat">راحة فورية بإذن الله</div>
+
+    <div class="zekr">
+      "لا إله إلا أنت سبحانك إني كنت من الظالمين."
+    </div>
+    <div class="repeat">كررها كثير (دعاء يونس)</div>
+  </section>
+
+  <!-- قبل النوم -->
+  <section class="block" id="sleep">
+    <div class="block-header">
+      <div class="block-title">قبل النوم</div>
+      <div class="block-note">نوم على طهارة وذكر = أمان 🙏</div>
+    </div>
+
+    <div class="zekr">
+      "باسمك ربي وضعت جنبي وبك أرفعه،
+      إن أمسكت نفسي فارحمها،
+      وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين."
+    </div>
+    <div class="repeat">مرة</div>
+
+    <div class="zekr">
+      "آمَنتُ بالله العظيم، وكفرتُ بالجبت والطاغوت،
+      واستمسكتُ بالعروة الوثقى لا انفصام لها،
+      والله سميع عليم.
+      اللهم اغفر لي ذنوبي، واخسأ عني شيطاني،
+      وفُكَّ رهاني، وثقِّل ميزاني،
+      واجعلني في الندي الأعلى."
+    </div>
+    <div class="repeat">قلها قبل تغمض 😴</div>
+  </section>
+
+  <!-- مسبحة -->
+  <section class="block" id="tasbih">
+    <div class="block-header">
+      <div class="block-title">المسبحة الرقمية</div>
+      <div class="block-note">سهلها لك: "سبحان الله" "الحمد لله" "الله أكبر"</div>
+    </div>
+
+    <div class="tasbih-box">
+      <div class="tasbih-count" id="count">0</div>
+      <div class="tasbih-btns">
+        <button class="tasbih-btn" onclick="addTasbih()">+ تسبيحة</button>
+        <button class="tasbih-btn reset" onclick="resetTasbih()">تصفير</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- مشاركة الأجر -->
+  <section class="block" id="share">
+    <div class="block-header">
+      <div class="block-title">انشر وخذ أجر 🤍</div>
+      <div class="block-note">يمكن كلمة ترسلها تكون سبب هداية أحد</div>
+    </div>
+
+    <div class="share-box">
+      <div id="shareText">
+        دقيقة واحدة ذكر الله 🌿
+        افتح الرابط واقرأ أذكار جاهزة تريح قلبك،
+        يمكن تكون سبب أجر لك ولوالديك 🤍
+      </div>
+      <button onclick="copyShare()">انسخ الكلام</button>
+      <div id="copiedMsg" style="display:none; font-size:.75rem; color:var(--accent); margin-top:8px;">
+        ✅ تم النسخ! أرسله بالواتساب أو السناب
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>الموقع بدون إعلانات، بدون جمع بيانات، بس ذكر لله.</div>
+    <div class="sada">صدقة جارية لنواف │ أسأل الله أن ينفع به</div>
+  </footer>
+
+  <script>
+    // scroll to block
+    function scrollToBlock(id){
+      const el = document.getElementById(id);
+      if(el){
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }
+
+    // tasbih counter
+    let tasbihCount = 0;
+    function addTasbih(){
+      tasbihCount = tasbihCount + 1;
+      document.getElementById('count').textContent = tasbihCount;
+    }
+    function resetTasbih(){
+      tasbihCount = 0;
+      document.getElementById('count').textContent = tasbihCount;
+    }
+
+    // copy share text
+    function copyShare(){
+      const txt = document.getElementById('shareText').innerText.trim();
+      navigator.clipboard.writeText(txt).then(()=>{
+        document.getElementById('copiedMsg').style.display='block';
+        setTimeout(()=>{
+          document.getElementById('copiedMsg').style.display='none';
+        },3000);
+      });
+    }
+  </script>
+
+</body>
+</html>
